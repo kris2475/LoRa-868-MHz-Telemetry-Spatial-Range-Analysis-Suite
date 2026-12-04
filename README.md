@@ -14,11 +14,19 @@ By pairing dual-log packet auditing (`lora_gps_log.csv` on the roamer vs. `base_
 ![Base Node Live Logging](basenode.gif)
 *Figure 1: Indoor base station node (`ESP32-S3` + `RYLR896`) receiving real-time 868 MHz telemetry packets, logging payload coordinates, satellite lock counts, HDOP, RSSI, and SNR.*
 
+
+### Walk Route & Terrain Overview
+
+<img src="Analysis/Screenshot%202026-12-03%20142256.png" alt="Google Earth view of Bon-y-maen walk route" width="700" />
+
+*Figure 2: Scaled Google Earth view showing the Bon-y-maen walk area and terrain around the base station and roamer loop.*
+
+
 ### Interactive Spatial & Playback Analyser
 
 ![Interactive Telemetry Analyser](Analysis/Recording2026-12-03165039-ezgif.com-optimize.gif)
 
-*Figure 2: Interactive `tkinter` and `matplotlib` analysis suite demonstrating satellite/HDOP artefact filtering, packet range isolation, density-scaled markers, and variable-speed route playback.*
+*Figure 3: Interactive `tkinter` and `matplotlib` analysis suite demonstrating satellite/HDOP artefact filtering, packet range isolation, density-scaled markers, and variable-speed route playback.*
 
 
 ---
