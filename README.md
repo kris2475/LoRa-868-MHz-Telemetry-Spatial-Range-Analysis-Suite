@@ -44,10 +44,32 @@ By pairing dual-log packet auditing (`lora_gps_log.csv` on the roamer vs. `base_
 ### Node Architecture
 | Component | Roamer (Mobile Node) | Base Station (Fixed Node) |
 | :--- | :--- | :--- |
-| **Microcontroller** | ESP32-S3 | ESP32-S3 |
+| **Microcontroller** | ESP32-S3 AMOLED 1.91 (SH8601) | ESP32 Dev Module |
 | **LoRa Transceiver** | Reyax RYLR896 (868 MHz) | Reyax RYLR896 (868 MHz) |
-| **Positioning** | GNSS/GPS Module (NMEA) | Derived from Initial Roamer Fix (Fixed Window Placement) |
-| **Data Logging** | Local CSV (`lora_gps_log.csv`) | Serial/CSV (`base_received_log.csv`) |
+| **Positioning** | GNSS/GPS Module (NMEA) | None fitted (derived from initial roamer fix) |
+| **Data Logging** | Local CSV (`lora_gps_log.csv`) | Serial/CSV (`base_received_log.csv`) |[cite: 1, 6, 7]
+
+### Pin Connections
+
+#### Roamer Node (ESP32-S3 AMOLED 1.91)
+* **Reyax RYLR896 LoRa (`UART2`):**
+  * **ESP32-S3 `GPIO 13` (`LORA_RX`)** $\rightarrow$ RYLR896 `TX`
+  * **ESP32-S3 `GPIO 14` (`LORA_TX`)** $\rightarrow$ RYLR896 `RX`
+  * **Power & Ground:** Connect `VDD` and `GND` to the module's supported power and ground rails (verify board/module voltage requirements before powering)
+* **GNSS / GPS Module (`UART1`):**
+  * **ESP32-S3 `GPIO 16` (`GPS_RX`)** $\rightarrow$ GPS `TX`
+  * **ESP32-S3 `GPIO 38` (`GPS_TX`)** $\rightarrow$ GPS `RX`
+  * **Power & Ground:** Connect `VCC` and `GND` to the GNSS module's supported supply and ground rails
+* **On-Board Peripherals (Defined in Firmware):**
+  * **MicroSD (`SD_MMC` 1-bit):** `CLK` = `GPIO 9`, `CMD` = `GPIO 42`, `D0` = `GPIO 8`
+  * **AMOLED Display (`SH8601` QSPI on `SPI2_HOST`):** `CS` = `GPIO 6`, `PCLK` = `GPIO 47`, `D0` = `GPIO 18`, `D1` = `GPIO 7`, `D2` = `GPIO 48`, `D3` = `GPIO 5`, `RST` = `GPIO 17`[cite: 7]
+
+#### Base Station (ESP32 Dev Module)
+* **Reyax RYLR896 LoRa (`UART2`):**
+  * **ESP32 `GPIO 16` (`LORA_RX`)** $\rightarrow$ RYLR896 `TX`
+  * **ESP32 `GPIO 17` (`LORA_TX`)** $\rightarrow$ RYLR896 `RX`
+  * **Power & Ground:** Connect `VDD` and `GND` to the module's supported power and ground rails (verify board/module voltage requirements before powering)
+* **GNSS / GPS Module:** Not fitted on the base station; reference coordinates are taken from the earliest logged roamer packet[cite: 2, 6].
 
 ### RYLR896 RF & Protocol Settings
 - **Carrier Frequency:** `868 MHz` (UK/EU ISM Band)
