@@ -20,6 +20,7 @@ By pairing dual-log packet auditing (`lora_gps_log.csv` on the roamer vs. `base_
 
 *Figure 2: Interactive `tkinter` and `matplotlib` analysis suite demonstrating satellite/HDOP artefact filtering, packet range isolation, density-scaled markers, and variable-speed route playback.*
 
+
 ---
 
 ## Key Field Test Findings
