@@ -18,7 +18,7 @@ By pairing dual-log packet auditing (`lora_gps_log.csv` on the roamer vs. `base_
 
 <img src="Analysis/Screenshot%202026-12-03%20142256.png" alt="Google Earth view of Bon-y-maen walk route" width="700" />
 
-*Figure 2: Scaled Google Earth view showing the Bon-y-maen walk area and terrain around the base station and roamer loop.*
+*Figure 2: Google Earth view showing the Bon-y-maen walk area and terrain around the base station and roamer loop.*
 
 ### Interactive Spatial & Playback Analyser
 
