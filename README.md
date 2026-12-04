@@ -14,8 +14,8 @@ By pairing dual-log packet auditing (`lora_gps_log.csv` on the roamer vs. `base_
 ![Base Node Live Logging](basenode.gif)
 *Figure 1: Indoor base station node (`ESP32-S3` + `RYLR896`) receiving real-time 868 MHz telemetry packets, logging payload coordinates, satellite lock counts, HDOP, RSSI, and SNR.*
 
-### Interactive Spatial & Playback Analyzer
-![Interactive Telemetry Analyser](analysis.gif)
+### Interactive Spatial & Playback Analyser
+![Interactive Telemetry Analyser](Analysis/Recording2026-12-03165039-ezgif.com-optimize.gif)
 *Figure 2: Interactive `tkinter` and `matplotlib` analysis suite demonstrating satellite/HDOP artifact filtering, packet range isolation, density-scaled markers, and variable-speed route playback.*
 
 ---
